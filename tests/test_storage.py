@@ -36,3 +36,12 @@ def test_load_missing_file_returns_empty_list(tmp_path):
     """
     file_name = str(tmp_path / "does_not_exist.json")
     assert storage.load_books_from_file(file_name) == []
+
+def test_load_damaged_file_returns_empty_list(tmp_path):
+    """
+        test to check a damaged JSON file returns an empty list
+    """
+    file_name = str(tmp_path / "broken.json")
+    with open(file_name, "w") as broken_file:
+        broken_file.write("this is not valid json {{{")
+    assert storage.load_books_from_file(file_name) == []
