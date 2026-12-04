@@ -6,3 +6,8 @@ functions and thats why saving works the same way everywhere and its the design 
 files serves that purpose 
 
 """
+
+import json
+
+# The real list of books lives here. It is created the first time we save.
+DATA_FILE_NAME = "data/books.json"
