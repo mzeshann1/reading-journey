@@ -1,0 +1,8 @@
+# Python cache files
+__pycache__/
+
+# Virtual environment
+.venv/
+
+# Real user data (this file is created the first time the app saves)
+data/books.json
