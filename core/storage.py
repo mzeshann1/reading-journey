@@ -22,3 +22,12 @@ def load_books_from_file(file_name=DATA_FILE_NAME):
         # No file yet, or the file is damaged: start with an empty list
         # instead of crashing. The next save will overwrite the bad file.
         return []
+
+
+def save_books_to_file(list_of_books, file_name=DATA_FILE_NAME):
+    """
+        Save the whole list of books into the JSON file
+    
+    """
+    with open(file_name, "w") as data_file:
+        json.dump(list_of_books, data_file, indent=4)
