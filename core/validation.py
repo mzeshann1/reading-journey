@@ -21,3 +21,22 @@ def is_text_filled_in(text):
     """
     return text.strip() != ""
 
+
+def is_rating_between_1_and_5(rating_text):
+    """
+        True if the text is a whole number from 1 to 5
+        currently taking the input from star 1 to 5 just like google gives in google maps 
+    """
+    rating_text = str(rating_text).strip()
+    if not rating_text.isdigit():
+        return False
+    rating_number = int(rating_text)
+    return 1 <= rating_number <= 5
+
+
+def is_genre_allowed(genre):
+    """
+        True if the genre is one of the allowed genres
+        these are already set above thorugh the our array at aboev 
+    """
+    return genre in ALLOWED_GENRES
