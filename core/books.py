@@ -79,3 +79,22 @@ def remove_book(list_of_books, book_number):
         return False
     list_of_books.pop(book_number - 1)
     return True
+
+
+def sort_books_from_highest_rating(list_of_books):
+    """
+        Sort books so the highest rating is first using the bubble sort 
+    """
+    sorted_books = list(list_of_books)
+    # Bubble sort in which we pass over the list again and again and swapping neighbours
+    # which are in the wrong order such that until the highest ratings reaches the top and its sorted
+    # we use nested loops
+    for outer_pass in range(len(sorted_books)):
+        for position in range(len(sorted_books) - 1):
+            this_book = sorted_books[position]
+            next_book = sorted_books[position + 1]
+            if this_book["rating"] < next_book["rating"]:
+                # The next book is higher rated, so move it up one place.
+                sorted_books[position] = next_book
+                sorted_books[position + 1] = this_book
+    return sorted_books
