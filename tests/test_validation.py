@@ -70,3 +70,26 @@ def test_decimal_rating_is_not_allowed():
 def test_non_numeric_rating_is_not_allowed():
     """Invalid as letters are not a rating."""
     assert validation.is_rating_between_1_and_5("abc") is False
+
+# --- is_genre_allowed although in the dropdown but at backend we need to make it solid ---
+
+def test_known_genre_is_allowed():
+    """Normal as Fiction is an allowed genre """
+    assert validation.is_genre_allowed("Fiction") is True
+
+
+def test_unknown_genre_is_not_allowed():
+    """Invalid a genre that is not in the list is rejected and that gives false"""
+    assert validation.is_genre_allowed("Horror") is False
+
+
+# --- is_status_allowed ---
+
+def test_known_status_is_allowed():
+    """Normal as Reading is an allowed status."""
+    assert validation.is_status_allowed("Reading") is True
+
+
+def test_unknown_status_is_not_allowed():
+    """Invalida as a status that is not in the list is rejected."""
+    assert validation.is_status_allowed("Done") is False
