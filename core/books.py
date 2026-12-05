@@ -33,3 +33,18 @@ def add_new_book(list_of_books, title, author, genre, status, rating, feeling):
                 "rating": int(rating), "feeling": feeling.strip()}
     list_of_books.append(new_book)
     return True
+
+
+def find_books_matching_word(list_of_books, search_word):
+    """
+        Find books whose title or author contains the word that we are searching 
+    """
+    matching_books = []
+    search_word = search_word.strip().lower()
+    # Linear search: look at each book one by one.
+    for book in list_of_books:
+        title_text = book["title"].lower()
+        author_text = book["author"].lower()
+        if search_word in title_text or search_word in author_text:
+            matching_books.append(book)
+    return matching_books
