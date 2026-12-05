@@ -68,3 +68,14 @@ def update_book_details(list_of_books, book_number, new_status,
     book_to_update["rating"] = int(new_rating)
     book_to_update["feeling"] = new_feeling.strip()
     return True
+
+
+def remove_book(list_of_books, book_number):
+    """
+        Take one book out of the list and remove it completely 
+    """
+    # book_number is the number the user sees (starts at 1).
+    if book_number < 1 or book_number > len(list_of_books):
+        return False
+    list_of_books.pop(book_number - 1)
+    return True
