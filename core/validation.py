@@ -40,3 +40,14 @@ def is_genre_allowed(genre):
         these are already set above thorugh the our array at aboev 
     """
     return genre in ALLOWED_GENRES
+
+
+
+
+
+def is_status_allowed(status):
+    """
+        True if the status is one of the allowed statuses
+        this as well is already set abouve in the array 
+    """
+    return status in ALLOWED_STATUSES
