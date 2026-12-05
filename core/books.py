@@ -48,3 +48,23 @@ def find_books_matching_word(list_of_books, search_word):
         if search_word in title_text or search_word in author_text:
             matching_books.append(book)
     return matching_books
+
+
+def update_book_details(list_of_books, book_number, new_status,
+                        new_rating, new_feeling):
+    """
+        Change one books status rating or feeling and this updates the data 
+    """
+    # book_number is the number the user sees .
+    if book_number < 1 or book_number > len(list_of_books):
+        return False
+    if not validation.is_status_allowed(new_status):
+        return False
+    if not validation.is_rating_between_1_and_5(new_rating):
+        return False
+    # Change only these three fields - never the title or author.
+    book_to_update = list_of_books[book_number - 1]
+    book_to_update["status"] = new_status
+    book_to_update["rating"] = int(new_rating)
+    book_to_update["feeling"] = new_feeling.strip()
+    return True
