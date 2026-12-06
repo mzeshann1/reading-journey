@@ -1,4 +1,9 @@
+
+
+
 ALLOWED_GENRES = ["Fiction", "Non-fiction", "Poetry", "Biography", "Other"]
+
+ALLOWED_STATUSES = ["To Read", "Reading", "Finished"]
 
 
 def is_text_filled_in(text):
@@ -18,3 +23,9 @@ def is_rating_between_1_and_5(rating_text):
 
 def is_genre_allowed(genre):
     return genre in ALLOWED_GENRES
+
+
+
+def is_status_allowed(status):
+
+    return status in ALLOWED_STATUSES
