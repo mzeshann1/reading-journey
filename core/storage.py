@@ -13,7 +13,7 @@ import json
 DATA_FILE_NAME = "data/books.json"
 
 # func so that i could load teh books from the path in which the data is gonna be comin 
-used teh try catch as well so that i could find if something goes wrong 
+# used teh try catch as well so that i could find if something goes wrong 
 def load_books_from_file(file_name=DATA_FILE_NAME):
     try:
         with open(file_name, "r") as file:
