@@ -98,3 +98,31 @@ def sort_books_from_highest_rating(list_of_books):
                 sorted_books[position] = next_book
                 sorted_books[position + 1] = this_book
     return sorted_books
+
+
+
+""" now will writ e the func for the count book for every status if i check """
+
+def count_books_in_each_status(list_of_books):
+    """Count how many books are in each status"""
+    # Start every status at zero so all three always appear in the summary.
+    counts = {"To Read": 0, "Reading": 0, "Finished": 0}
+    for book in list_of_books:
+        counts[book["status"]] = counts[book["status"]] + 1
+    return counts
+
+
+""" below is the function to check the avg count of the rating like if i ahve to check avg rating of my finshed books which i have read """
+
+def work_out_average_rating(list_of_books):
+    """Work out the average rating of Finished books only """
+    total_of_ratings = 0
+    number_of_finished = 0
+    for book in list_of_books:
+        if book["status"] == "Finished":
+            total_of_ratings = total_of_ratings + book["rating"]
+            number_of_finished = number_of_finished + 1
+    if number_of_finished == 0:
+        # No Finished books yet, so there is no average to work out.
+        return 0.0
+    return total_of_ratings / number_of_finished
