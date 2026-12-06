@@ -12,8 +12,11 @@ import json
 
 DATA_FILE_NAME = "data/books.json"
 
+"""
 # func so that i could load teh books from the path in which the data is gonna be comin 
 # used teh try catch as well so that i could find if something goes wrong 
+"""
+
 def load_books_from_file(file_name=DATA_FILE_NAME):
     try:
         with open(file_name, "r") as file:
@@ -27,4 +30,6 @@ def load_books_from_file(file_name=DATA_FILE_NAME):
 def save_books_to_file(list_of_books, file_name=DATA_FILE_NAME):
             
             with open(file_name, "w") as file:
-                json.dump(list_of_books, file, indent=4)
+                json.dump(list_of_books, file, indent=4)     
+
+
