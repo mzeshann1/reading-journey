@@ -34,31 +34,42 @@ def add_new_book(list_of_books, title, author, genre, status, rating, feeling):
 
 def find_books_matching_word(list_of_books, search_word):
 
-    matches = []
-    search_word = search_word.strip().lower()
-    
-    for book in list_of_books:
-        title = book["title"].lower()
-        author = book["author"].lower()
-    
-        if search_word in title or search_word in author:
-    
-            matches.append(book)
-    return matches
+            matches = []
+            search_word = search_word.strip().lower()
+            
+            for book in list_of_books:
+                title = book["title"].lower()
+                author = book["author"].lower()
+            
+                if search_word in title or search_word in author:
+            
+                    matches.append(book)
+            return matches
 
 
 
 def update_book_details(list_of_books, book_number, new_status, new_rating, new_feeling):
 
-    if book_number < 1 or book_number > len(list_of_books):
-        return False
-    if not validation.is_status_allowed(new_status):
-        return False
-    if not validation.is_rating_between_1_and_5(new_rating):
-        return False
-        
-    book = list_of_books[book_number - 1]
-    book["status"] = new_status
-    book["rating"] = int(new_rating)
-    book["feeling"] = new_feeling.strip()
-    return True
+        if book_number < 1 or book_number > len(list_of_books):
+            return False
+        if not validation.is_status_allowed(new_status):
+            return False
+        if not validation.is_rating_between_1_and_5(new_rating):
+            return False
+            
+        book = list_of_books[book_number - 1]
+        book["status"] = new_status
+        book["rating"] = int(new_rating)
+        book["feeling"] = new_feeling.strip()
+        return True
+
+
+
+def remove_book(list_of_books, book_number):
+    
+                if book_number < 1 or book_number > len(list_of_books):
+                    return False
+                
+                list_of_books.pop(book_number - 1)
+                return True
+
