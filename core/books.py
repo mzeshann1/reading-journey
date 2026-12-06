@@ -27,3 +27,21 @@ def add_new_book(list_of_books, title, author, genre, status, rating, feeling):
     list_of_books.append(new_book)
 
     return True
+
+
+
+
+
+def find_books_matching_word(list_of_books, search_word):
+
+    matches = []
+    search_word = search_word.strip().lower()
+    
+    for book in list_of_books:
+        title = book["title"].lower()
+        author = book["author"].lower()
+    
+        if search_word in title or search_word in author:
+    
+            matches.append(book)
+    return matches
