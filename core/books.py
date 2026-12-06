@@ -45,3 +45,20 @@ def find_books_matching_word(list_of_books, search_word):
     
             matches.append(book)
     return matches
+
+
+
+def update_book_details(list_of_books, book_number, new_status, new_rating, new_feeling):
+
+    if book_number < 1 or book_number > len(list_of_books):
+        return False
+    if not validation.is_status_allowed(new_status):
+        return False
+    if not validation.is_rating_between_1_and_5(new_rating):
+        return False
+        
+    book = list_of_books[book_number - 1]
+    book["status"] = new_status
+    book["rating"] = int(new_rating)
+    book["feeling"] = new_feeling.strip()
+    return True
