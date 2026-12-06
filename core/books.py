@@ -1,1 +1,29 @@
 from core import validation
+
+
+
+def add_new_book(list_of_books, title, author, genre, status, rating, feeling):
+
+    if not validation.is_text_filled_in(title):
+        return False
+    if not validation.is_text_filled_in(author):
+        return False
+    if not validation.is_genre_allowed(genre):
+        return False
+    if not validation.is_status_allowed(status):
+        return False
+    if not validation.is_rating_between_1_and_5(rating):
+        return False
+        
+    new_book = {
+        "title": title.strip(),
+        "author": author.strip(),
+        "genre": genre,
+        "status": status,
+        "rating": int(rating),
+        "feeling": feeling.strip()
+    }
+
+    list_of_books.append(new_book)
+
+    return True
