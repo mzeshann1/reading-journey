@@ -27,3 +27,22 @@ def test_save_empty_books(tmp_path):
     storage.save_books_to_file([], file_name)
 
     assert storage.load_books_from_file(file_name) == []
+
+
+
+
+def test_missing_file(tmp_path):
+    file_name = str(tmp_path / "does_not_exist.json")
+
+    books = storage.load_books_from_file(file_name)
+    assert books == []
+
+
+
+
+
+def test_broken_json_file(tmp_path):
+    file_name = str(tmp_path / "broken.json")
+    with open(file_name, "w") as file:
+        file.write("this is not valid json {{{")
+    assert storage.load_books_from_file(file_name) == []
