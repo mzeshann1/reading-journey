@@ -18,5 +18,13 @@ def load_books_from_file(file_name=DATA_FILE_NAME):
     try:
         with open(file_name, "r") as file:
             return json.load(file)
+
     except (FileNotFoundError, ValueError):
         return []
+
+
+
+def save_books_to_file(list_of_books, file_name=DATA_FILE_NAME):
+            
+            with open(file_name, "w") as file:
+                json.dump(list_of_books, file, indent=4)
