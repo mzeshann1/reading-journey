@@ -100,9 +100,9 @@ def count_books_in_each_status(list_of_books):
         if status == "To Read":
             counts["To Read"] += 1
         elif status == "Reading":
-            counts["Finished"] += 1
-        elif status == "Finished":
             counts["Reading"] += 1
+        elif status == "Finished":
+            counts["Finished"] += 1
 
     return counts
 

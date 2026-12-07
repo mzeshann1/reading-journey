@@ -114,15 +114,15 @@ def test_search_without_matching_book():
 
 
 def test_update_book_details():
-             my_books = make_sample_books()
+        my_books = make_sample_books()
 
-            result = books.update_book_details(my_books, 1, "Reading", "2",
-                                            "Changed my mind")
+        result = books.update_book_details(my_books, 1, "Reading", "2",
+                                        "Changed my mind")
 
-            assert result is True
-            assert my_books[0]["status"] == "Reading"
-            assert my_books[0]["rating"] == 2
-            assert my_books[0]["feeling"] == "Changed my mind"
+        assert result is True
+        assert my_books[0]["status"] == "Reading"
+        assert my_books[0]["rating"] == 2
+        assert my_books[0]["feeling"] == "Changed my mind"
 
 
 def test_update_keeps_title_and_author():
