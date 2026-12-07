@@ -226,3 +226,27 @@ def test_count_books_in_each_status():
 def test_count_on_empty_list_is_all_zeros():
     counts = books.count_books_in_each_status([])
     assert counts == {"To Read": 0, "Reading": 0, "Finished": 0}
+
+
+
+def test_average_uses_only_finished_books():
+
+    average = books.work_out_average_rating(make_sample_books())
+
+    assert average == 4.0
+
+
+def test_average_with_no_finished_books_is_zero():
+    
+    list_of_books = []
+    
+    books.add_new_book(
+        list_of_books, 
+        "Later", 
+        "X", 
+        "Fiction", 
+        "To Read", 
+        "5",
+        "")
+    average = books.work_out_average_rating(list_of_books)
+    assert average == 0.0
