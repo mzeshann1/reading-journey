@@ -85,3 +85,23 @@ def sort_books_from_highest_rating(list_of_books):
                 sorted_books[position] = next_book
                 sorted_books[position + 1] = this_book
     return sorted_books
+
+
+
+
+
+
+    def count_books_in_each_status(list_of_books):
+    counts = {"To Read": 0, "Reading": 0, "Finished": 0}
+
+    for book in list_of_books:
+        status = book["status"]
+
+        if status == "To Read":
+            counts["To Read"] += 1
+        elif status == "Reading":
+            counts["Finished"] += 1
+        elif status == "Finished":
+            counts["Reading"] += 1
+
+    return counts
