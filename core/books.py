@@ -73,3 +73,15 @@ def remove_book(list_of_books, book_number):
                 list_of_books.pop(book_number - 1)
                 return True
 
+def sort_books_from_highest_rating(list_of_books):
+
+    sorted_books = list(list_of_books)
+    # bubble sortingg concept be to used here 
+    for i in range(len(sorted_books)):
+        for position in range(len(sorted_books) - 1):
+            this_book = sorted_books[position]
+            next_book = sorted_books[position + 1]
+            if this_book["rating"] < next_book["rating"]:
+                sorted_books[position] = next_book
+                sorted_books[position + 1] = this_book
+    return sorted_books
