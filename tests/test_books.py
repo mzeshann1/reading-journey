@@ -214,3 +214,15 @@ def test_sort_keeps_original_list_unchanged():
 
 def test_sort_empty_list():
     assert books.sort_books_from_highest_rating([]) == []
+
+
+
+def test_count_books_in_each_status():
+    counts = books.count_books_in_each_status(make_sample_books())
+    assert counts["Finished"] == 2
+    assert counts["Reading"] == 1
+    assert counts["To Read"] == 0
+
+def test_count_on_empty_list_is_all_zeros():
+    counts = books.count_books_in_each_status([])
+    assert counts == {"To Read": 0, "Reading": 0, "Finished": 0}
