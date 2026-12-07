@@ -105,3 +105,17 @@ def sort_books_from_highest_rating(list_of_books):
             counts["Reading"] += 1
 
     return counts
+
+
+
+def work_out_average_rating(list_of_books):
+
+    total = 0
+    count = 0
+    for book in list_of_books:
+        if book["status"] == "Finished":
+            total = total + book["rating"]
+            count = count + 1
+    if count == 0:
+        return 0.0
+    return total / count
