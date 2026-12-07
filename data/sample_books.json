@@ -1,0 +1,53 @@
+[
+    {
+        "title": "The Alchemist",
+        "author": "Paulo Coelho",
+        "genre": "Fiction",
+        "status": "Finished",
+        "rating": 4,
+        "feeling": "Made me feel hopeful"
+    },
+
+    {
+        "title": "Sapiens",
+        "author": "Yuval Noah Harari",
+        "genre": "Non-fiction",
+        "status": "Reading",
+        "rating": 5,
+        "feeling": "Eye-opening and full of big ideas"
+    },
+
+
+    {
+        "title": "Milk and Honey",
+        "author": "Rupi Kaur",
+        "genre": "Poetry",
+        "status": "Finished",
+        "rating": 3,
+        "feeling": "Calm and reflective"
+    },
+
+
+
+
+    {
+        "title": "The Diary of a Young Girl",
+        "author": "Anne Frank",
+        "genre": "Biography",
+        "status": "To Read",
+        "rating": 5,
+        "feeling": ""
+    },
+
+
+
+    
+    {
+        "title": "Atomic Habits",
+        "author": "James Clear",
+        "genre": "Non-fiction",
+        "status": "Finished",
+        "rating": 5,
+        "feeling": "Motivated me to start small"
+    }
+]
