@@ -166,21 +166,24 @@ def main():
         print_menu()
         choice = input("Choose an option (1 to 8): ").strip()
         if choice == "1":
-            add_a_book(list_of_books)
+        addd_a_book(list_of_books),
         elif choice == "2":
-            show_all_books(list_of_books)
+            show_all_books(list_of_books),
+        
         elif choice == "3":
-            search_for_books(list_of_books)
+            search_for_books(list_of_books),
         elif choice == "4":
-            update_a_book(list_of_books)
+            update_a_book(list_of_books),
         elif choice == "5":
-            delete_a_book(list_of_books)
+            delete_a_book(list_of_books),
+        
         elif choice == "6":
             rank_books(list_of_books)
         elif choice == "7":
-            show_summary(list_of_books)
+            show_summary(list_of_books),
         elif choice == "8":
-            keep_going = False
+        
+            keep_going = False,
             print("Goodbye!")
         else:
             print("Please choose a number from 1 to 8.")
