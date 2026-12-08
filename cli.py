@@ -146,7 +146,7 @@ def rank_books(list_of_books):
     show_all_books(sorted_books)
 
 def show_summary(list_of_books):
-    
+
     counts = books.count_books_in_each_status(list_of_books)
     average = books.work_out_average_rating(list_of_books)
     
@@ -155,3 +155,35 @@ def show_summary(list_of_books):
     print(f"   Reading: {counts['Reading']}")
     print(f"   Finished: {counts['Finished']}")
     print(f"   Average rating of Finished books: {round(average, 1)}")
+
+
+
+def main():
+    list_of_books = storage.load_books_from_file()
+    print("Welcome to Reading Journey!")
+    keep_going = True
+    while keep_going:
+        print_menu()
+        choice = input("Choose an option (1 to 8): ").strip()
+        if choice == "1":
+            add_a_book(list_of_books)
+        elif choice == "2":
+            show_all_books(list_of_books)
+        elif choice == "3":
+            search_for_books(list_of_books)
+        elif choice == "4":
+            update_a_book(list_of_books)
+        elif choice == "5":
+            delete_a_book(list_of_books)
+        elif choice == "6":
+            rank_books(list_of_books)
+        elif choice == "7":
+            show_summary(list_of_books)
+        elif choice == "8":
+            keep_going = False
+            print("Goodbye!")
+        else:
+            print("Please choose a number from 1 to 8.")
+
+if __name__ == "__main__":
+    main()
