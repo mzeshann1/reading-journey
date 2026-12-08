@@ -33,3 +33,102 @@ def ask_for_book_number(question):
     if not answer.isdigit():
         return 0
     return int(answer)
+
+
+def add_a_book(list_of_books):
+        title = input("Title: ")
+        author = input("Author: ")
+        print("Genres: " + ", ".join(validation.ALLOWED_GENRES))
+       
+        genre = input("Genre: ")
+        print("Statuses: " + ", ".join(validation.ALLOWED_STATUSES))
+       
+        status = input("Status: ")
+        rating = input("Rating (1 to 5): ")
+
+        feeling = input("Feeling (can be left empty): ")
+
+        added = books.add_new_book(
+                        list_of_books,
+                        title,
+                        author, 
+                        genre,
+                        status,
+                        rating,
+                        feeling
+                        )
+
+        if added:
+            storage.save_books_to_file(list_of_books)
+            print("Book added and saved.")
+        
+        else:
+            print("Could not add the book. Please check the details.")
+
+
+def search_for_books(list_of_books):
+    search_word = input("Search word (title or author): ")
+    matches = books.find_books_matching_word(list_of_books, search_word)
+    
+    if len(matches) == 0:
+        print("No books matched your search.")
+        return
+    
+    print("Matching books:")
+    
+    show_all_books(matches)
+
+
+def update_a_book(list_of_books):
+    show_all_books(list_of_books)
+
+    if len(list_of_books) == 0:
+        return
+    
+    book_number = ask_for_book_number("Number of the book to update: ")
+    
+    print("Statuses: " + ", ".join(validation.ALLOWED_STATUSES))
+    
+    new_status = input("New status: ")
+    new_rating = input("New rating (1 to 5): ")
+    new_feeling = input("New feeling (can be left empty): ")
+    
+    updated = books.update_book_details(
+        list_of_books, book_number, 
+        new_status, new_rating, new_feeling)
+    
+    if updated:
+        storage.save_books_to_file(list_of_books)
+    
+        print("Book updated and saved.")
+    else:
+    
+    
+        print("Could not update Check the number status and rating.")
+
+
+
+def delete_a_book(list_of_books):
+    show_all_books(list_of_books)
+
+    if len(list_of_books) == 0:
+        return
+    
+    book_number = ask_for_book_number("Number of the book to delete: ")
+    
+    if book_number < 1 or book_number > len(list_of_books):
+        print("That is not a valid book number.")
+        return
+    confirm = input("Are you sure? Type yes to delete: ").strip().lower()
+    
+    if confirm != "yes":
+        print("Delete cancelled.")
+        return
+    
+    books.remove_book(list_of_books, book_number)
+    storage.save_books_to_file(list_of_books)
+    
+    print("Book deleted and saved.")
+
+
+
