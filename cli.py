@@ -14,3 +14,17 @@ def print_menu():
     print("6. Rank books by rating")
     print("7. Reading summary")
     print("8. Exit")
+
+
+
+def show_all_books(list_of_books):
+    if len(list_of_books) == 0:
+        print("you have no books yet to show heres.")
+        return
+    book_number = 1
+    for book in list_of_books:
+        print(f"{book_number}. {book['title']} by {book['author']}")
+        print(f"   Genre: {book['genre']}  |  Status: {book['status']}")
+        print(f"   Rating: {book['rating']}  |  Feeling: {book['feeling']}")
+        book_number = book_number + 1
+
