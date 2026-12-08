@@ -132,3 +132,26 @@ def delete_a_book(list_of_books):
 
 
 
+
+def rank_books(list_of_books):
+    if len(list_of_books) == 0:
+    
+        print("You have no books yet.")
+    
+        return
+    sorted_books = books.sort_books_from_highest_rating(list_of_books)
+
+    print("Books ranked by rating (highest first):")
+    
+    show_all_books(sorted_books)
+
+def show_summary(list_of_books):
+    
+    counts = books.count_books_in_each_status(list_of_books)
+    average = books.work_out_average_rating(list_of_books)
+    
+    print("Reading summary:")
+    print(f"   To Read: {counts['To Read']}")
+    print(f"   Reading: {counts['Reading']}")
+    print(f"   Finished: {counts['Finished']}")
+    print(f"   Average rating of Finished books: {round(average, 1)}")
