@@ -6,7 +6,7 @@ from core import validation
 def print_menu():
     print()
     print("-- Reading Journey --")
-    print("1. Add a book")
+    print("1. Add a new book")
     print("2. View all books")
     print("3. Search books")
     print("4. Update a book")
