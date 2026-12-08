@@ -166,7 +166,7 @@ def main():
         print_menu()
         choice = input("Choose an option (1 to 8): ").strip()
         if choice == "1":
-            addd_a_book(list_of_books)
+            add_a_book(list_of_books)
         
         elif choice == "2":
             show_all_books(list_of_books)
