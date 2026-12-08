@@ -28,3 +28,8 @@ def show_all_books(list_of_books):
         print(f"   Rating: {book['rating']}  |  Feeling: {book['feeling']}")
         book_number = book_number + 1
 
+def ask_for_book_number(question):
+    answer = input(question).strip()
+    if not answer.isdigit():
+        return 0
+    return int(answer)
