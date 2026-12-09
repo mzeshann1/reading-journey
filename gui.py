@@ -15,3 +15,10 @@ from core import validation
     feeling_entry = None
     search_entry = None
     bookslistbox = None
+
+
+def format_book_line(book, book_number):
+    text = f"{book_number}, {
+                                book['title']} by {book['author']
+                            }"
+    return text + f" [{book('status')}, rating {book['rating']}]"
