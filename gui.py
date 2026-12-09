@@ -6,15 +6,15 @@ from core import storage
 from core import validation
 
 # adding the globall variables along with keeping them intially empty or null 
-    list_of_books = []
-    title_entry = None
-    author_entry = None
-    genre_choice = None
-    status_choice = None
-    rating_entry = None
-    feeling_entry = None
-    search_entry = None
-    bookslistbox = None
+list_of_books = []
+title_entry = None
+author_entry = None
+genre_choice = None
+status_choice = None
+rating_entry = None
+feeling_entry = None
+search_entry = None
+bookslistbox = None
 
 
 def format_book_line(book, book_number):
@@ -55,28 +55,27 @@ def get_selected_book_number():
 
     selected = books_listbox.curselection()
 
-        if len(selected) == 0:
-            return 0
+    if len(selected) == 0:
+        return 0
 
-        return selected[0] + 1
+    return selected[0] + 1
 
 
 def add_button_clicked():
 
-        added = books.add_new_book(
-            list_of_books,
-            title_entry.get(),
-            author_entry.get(),
-            genre_choice.get(),
-            status_choice.get(),
-            rating_entry.get(),
-            feeling_entry.get()
-        )
+    added = books.add_new_book(
+        list_of_books,
+        title_entry.get(),
+        author_entry.get(),
+        genre_choice.get(),
+        status_choice.get(),
+        rating_entry.get(),
+        feeling_entry.get()
+    )
 
     if added:
         storage.save_books_to_file(list_of_books)
         show_books_in_listbox(list_of_books)
-
         messagebox.showinfo("Reading Journey", "Book added and saved.")
 
     else:
@@ -90,29 +89,29 @@ def update_button_clicked():
 
     book_number = get_selected_book_number()
 
-     if book_number == 0:
+    if book_number == 0:
         messagebox.showerror("Reading Journey", "Please select a book first.")
         return
 
-    updated = books.update_book_details(
-        list_of_books,
-        book_number,
-        status_choice.get(),
-        rating_entry.get(),
-        feeling_entry.get()
-    )
+        updated = books.update_book_details(
+            list_of_books,
+            book_number,
+            status_choice.get(),
+            rating_entry.get(),
+            feeling_entry.get()
+        )
 
     if updated:
-            storage.save_books_to_file(list_of_books)
-            show_books_in_listbox(list_of_books)
+        storage.save_books_to_file(list_of_books)
+        show_books_in_listbox(list_of_books)
 
-            messagebox.showinfo("Reading Journey", "Book updated and saved.")
+        messagebox.showinfo("Reading Journey", "Book updated and saved.")
 
     else:
-            messagebox.showerror(
-                "Reading Journey",
-                "Could not update. Check the status and rating."
-            )
+        messagebox.showerror(
+            "Reading Journey",
+            "Could not update. Check the status and rating."
+        )
 
 
 def delete_button_clicked():
@@ -156,14 +155,14 @@ def rank_button_clicked():
 def summary_button_clicked():
     average = books.work_out_average_rating(list_of_books)
 
-        message = f"To Read: {counts['To Read']}\n"
-        message += f"Reading: {counts['Reading']}\n"
-        message += f"Finished: {counts['Finished']}\n"
-        message += f"Average rating of Finished books: {round(average, 1)}"
+    message = f"To Read: {counts['To Read']}\n"
+    message += f"Reading: {counts['Reading']}\n"
+    message += f"Finished: {counts['Finished']}\n"
+    message += f"Average rating of Finished books: {round(average, 1)}"
 
     messagebox.showinfo("Reading summary", message)
 
 
 def show_all_button_clicked():
-             show_books_in_listbox(list_of_books)
+        show_books_in_listbox(list_of_books)
 
