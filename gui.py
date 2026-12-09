@@ -18,7 +18,7 @@ from core import validation
 
 
 def format_book_line(book, book_number):
-    text = f"{book_number}, {
+    text = f"{book_number}. {
                                 book['title']} by {book['author']
                             }"
-    return text + f" [{book('status')}, rating {book['rating']}]"
+    return text + f" [{book['status']}, rating {book['rating']}]"
