@@ -166,3 +166,65 @@ def summary_button_clicked():
 def show_all_button_clicked():
         show_books_in_listbox(list_of_books)
 
+def build_window():
+    global list_of_books, title_entry, author_entry, genre_choice
+    global status_choice, rating_entry, feeling_entry, search_entry
+    global books_listbox
+
+    window = tkinter.Tk()
+    window.title("Reading Journey")
+
+    tkinter.Label(window, text="Title:").grid(row=0, column=0, sticky="e")
+    title_entry = tkinter.Entry(window, width=30)
+    title_entry.grid(row=0, column=1, columnspan=2, sticky="w")
+    tkinter.Label(window, text="Author:").grid(row=1, column=0, sticky="e")
+    author_entry = tkinter.Entry(window, width=30)
+    author_entry.grid(row=1, column=1, columnspan=2, sticky="w")
+    genre_choice = tkinter.StringVar()
+    genre_choice.set(validation.ALLOWED_GENRES[0])
+    tkinter.Label(window, text="Genre:").grid(row=2, column=0, sticky="e")
+    menu = tkinter.OptionMenu(window, genre_choice, *validation.ALLOWED_GENRES)
+    menu.grid(row=2, column=1, sticky="w")
+    status_choice = tkinter.StringVar()
+    status_choice.set(validation.ALLOWED_STATUSES[0])
+    tkinter.Label(window, text="Status:").grid(row=3, column=0, sticky="e")
+    menu = tkinter.OptionMenu(window, status_choice, *validation.ALLOWED_STATUSES)
+    menu.grid(row=3, column=1, sticky="w")
+
+    tkinter.Label(window, text="Rating (1-5):").grid(row=4, column=0, sticky="e")
+    rating_entry = tkinter.Entry(window, width=10)
+    rating_entry.grid(row=4, column=1, sticky="w")
+    tkinter.Label(window, text="Feeling:").grid(row=5, column=0, sticky="e")
+    feeling_entry = tkinter.Entry(window, width=30)
+    feeling_entry.grid(row=5, column=1, columnspan=2, sticky="w")
+    button = tkinter.Button(window, text="Add book", command=add_button_clicked)
+    button.grid(row=6, column=0, pady=4)
+    button = tkinter.Button(window, text="Update selected", command=update_button_clicked)
+    button.grid(row=6, column=1, pady=4)
+    button = tkinter.Button(window, text="Delete selected", command=delete_button_clicked)
+    button.grid(row=6, column=2, pady=4)
+
+    tkinter.Label(window, text="Search:").grid(row=7, column=0, sticky="e")
+    search_entry = tkinter.Entry(window, width=30)
+    search_entry.grid(row=7, column=1, sticky="w")
+    button = tkinter.Button(window, text="Search", command=search_button_clicked)
+    button.grid(row=7, column=2)
+    button = tkinter.Button(window, text="Rank by rating", command=rank_button_clicked)
+    button.grid(row=8, column=0, pady=4)
+    button = tkinter.Button(window, text="Reading summary", command=summary_button_clicked)
+    button.grid(row=8, column=1, pady=4)
+    button = tkinter.Button(window, text="Show all books", command=show_all_button_clicked)
+    button.grid(row=8, column=2, pady=4)
+    books_listbox = tkinter.Listbox(window, width=60, height=10, exportselection=False)
+    books_listbox.grid(row=9, column=0, columnspan=3, padx=5, pady=5)
+
+    list_of_books = storage.load_books_from_file()
+    show_books_in_listbox(list_of_books)
+    return window
+
+def main():
+    window = build_window()
+    window.mainloop()
+
+if __name__ == "__main__":
+    main()
