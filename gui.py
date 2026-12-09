@@ -109,13 +109,13 @@ def update_button_clicked():
         messagebox.showerror("Reading Journey", "Please select a book first.")
         return
 
-        updated = books.update_book_details(
-            list_of_books,
-            book_number,
-            status_choice.get(),
-            rating_entry.get(),
-            feeling_entry.get()
-        )
+    updated = books.update_book_details(
+        list_of_books,
+        book_number,
+        status_choice.get(),
+        rating_entry.get(),
+        feeling_entry.get()
+    )
 
     if updated:
         storage.save_books_to_file(list_of_books)
