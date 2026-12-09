@@ -4,3 +4,14 @@ from tkinter import messagebox
 from core import books
 from core import storage
 from core import validation
+
+# adding the globall variables along with keeping them intially empty or null 
+    list_of_books = []
+    title_entry = None
+    author_entry = None
+    genre_choice = None
+    status_choice = None
+    rating_entry = None
+    feeling_entry = None
+    search_entry = None
+    bookslistbox = None
