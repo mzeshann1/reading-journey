@@ -61,6 +61,22 @@ def get_selected_book_number():
     return selected[0] + 1
 
 
+def set_entry_text(entry_box, text):
+    entry_box.delete(0, tkinter.END)
+    entry_box.insert(0, text)
+
+def on_book_selected(event):
+    book_number = get_selected_book_number()
+    if book_number == 0:
+        return
+    book = list_of_books[book_number - 1]
+    set_entry_text(title_entry, book["title"])
+    set_entry_text(author_entry, book["author"])
+    genre_choice.set(book["genre"])
+    status_choice.set(book["status"])
+    set_entry_text(rating_entry, str(book["rating"]))
+    set_entry_text(feeling_entry, book["feeling"])
+
 def add_button_clicked():
 
     added = books.add_new_book(
@@ -217,6 +233,8 @@ def build_window():
     button.grid(row=8, column=2, pady=4)
     books_listbox = tkinter.Listbox(window, width=60, height=10, exportselection=False)
     books_listbox.grid(row=9, column=0, columnspan=3, padx=5, pady=5)
+
+    books_listbox.bind("<<ListboxSelect>>", on_book_selected)
 
     list_of_books = storage.load_books_from_file()
     show_books_in_listbox(list_of_books)
