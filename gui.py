@@ -141,9 +141,9 @@ def delete_button_clicked():
     if not messagebox.askyesno("Delete book", "Are you sure?"):
         return
 
-        books.remove_book(list_of_books, book_number)
-        storage.save_books_to_file(list_of_books)
-        show_books_in_listbox(list_of_books)
+    books.remove_book(list_of_books, book_number)
+    storage.save_books_to_file(list_of_books)
+    show_books_in_listbox(list_of_books)
 
     messagebox.showinfo("Reading Journey", "Book deleted and saved.")
 
